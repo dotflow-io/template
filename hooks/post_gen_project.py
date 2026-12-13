@@ -36,14 +36,17 @@ def ask_inputs() -> dict:
     }
 
     if CLOUD in {
-        "lambda-scheduled", "ecs-scheduled",
-        "cloud-run-scheduled", "github-actions",
+        "lambda-scheduled",
+        "ecs-scheduled",
+        "cloud-run-scheduled",
+        "github-actions",
         "alibaba-fc-scheduled",
     }:
         cron = prompt("cron_expression", "0 */6 * * *")
         placeholders["SCHEDULE_EXPRESSION"] = (
             _crontab_to_aws(cron)
-            if CLOUD in {
+            if CLOUD
+            in {
                 "lambda-scheduled",
                 "ecs-scheduled",
             }
@@ -51,9 +54,13 @@ def ask_inputs() -> dict:
         )
 
     if CLOUD in {
-        "lambda", "lambda-scheduled", "lambda-s3-trigger",
-        "lambda-sqs-trigger", "lambda-api-trigger",
-        "ecs", "ecs-scheduled",
+        "lambda",
+        "lambda-scheduled",
+        "lambda-s3-trigger",
+        "lambda-sqs-trigger",
+        "lambda-api-trigger",
+        "ecs",
+        "ecs-scheduled",
     }:
         placeholders["AWS_ACCOUNT_ID"] = prompt("aws_account_id")
         placeholders["AWS_REGION"] = prompt("aws_region", "us-east-1")
@@ -64,7 +71,9 @@ def ask_inputs() -> dict:
 
     if CLOUD in {"alibaba-fc", "alibaba-fc-scheduled"}:
         placeholders["ALIBABA_NAMESPACE"] = prompt("alibaba_namespace")
-        placeholders["ALIBABA_REGION"] = prompt("alibaba_region", "cn-hangzhou")
+        placeholders["ALIBABA_REGION"] = prompt(
+            "alibaba_region", "cn-hangzhou"
+        )
         placeholders["ALIBABA_CR_PASSWORD"] = prompt("alibaba_cr_password")
 
     return placeholders
@@ -137,19 +146,29 @@ def generate_env_file(project_dir: Path, placeholders: dict):
     env_vars = {}
 
     if CLOUD in {
-        "lambda", "lambda-scheduled", "lambda-s3-trigger",
-        "lambda-sqs-trigger", "lambda-api-trigger",
-        "ecs", "ecs-scheduled",
+        "lambda",
+        "lambda-scheduled",
+        "lambda-s3-trigger",
+        "lambda-sqs-trigger",
+        "lambda-api-trigger",
+        "ecs",
+        "ecs-scheduled",
     }:
-        env_vars["AWS_DEFAULT_REGION"] = placeholders.get("AWS_REGION", "us-east-1")
+        env_vars["AWS_DEFAULT_REGION"] = placeholders.get(
+            "AWS_REGION", "us-east-1"
+        )
 
     if CLOUD in {"cloud-run", "cloud-run-scheduled"}:
         env_vars["GCP_PROJECT_ID"] = placeholders.get("GCP_PROJECT_ID", "")
         env_vars["GCP_REGION"] = placeholders.get("GCP_REGION", "us-central1")
 
     if CLOUD in {"alibaba-fc", "alibaba-fc-scheduled"}:
-        env_vars["ALIBABA_CR_PASSWORD"] = placeholders.get("ALIBABA_CR_PASSWORD", "")
-        env_vars["ALIBABA_CLOUD_REGION"] = placeholders.get("ALIBABA_REGION", "cn-hangzhou")
+        env_vars["ALIBABA_CR_PASSWORD"] = placeholders.get(
+            "ALIBABA_CR_PASSWORD", ""
+        )
+        env_vars["ALIBABA_CLOUD_REGION"] = placeholders.get(
+            "ALIBABA_REGION", "cn-hangzhou"
+        )
 
     if not env_vars:
         return
