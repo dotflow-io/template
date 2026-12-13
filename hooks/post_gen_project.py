@@ -81,12 +81,14 @@ def ask_inputs() -> dict:
 
 def fetch_registry() -> dict:
     content = urlopen(f"{CLOUD_URL}/registry.json", timeout=10).read()
-    return json.loads(content)
+    registry: dict = json.loads(content)
+    return registry
 
 
 def fetch_file(platform: str, filename: str) -> str:
     url = f"{CLOUD_URL}/{platform}/{filename}"
-    return urlopen(url, timeout=10).read().decode()
+    content: str = urlopen(url, timeout=10).read().decode()
+    return content
 
 
 def _crontab_to_aws(expression: str) -> str:
