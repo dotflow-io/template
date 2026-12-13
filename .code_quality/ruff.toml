@@ -5,7 +5,7 @@
 line-length = 79
 
 # Target Python version
-target-version = "py{{ cookiecutter._python_version|replace('.', '') }}"
+target-version = "py39"
 
 # Exclude patterns
 exclude = [
@@ -47,7 +47,7 @@ ignore = [
 
 # Import sorting (isort)
 [lint.isort]
-known-first-party = ["{{ cookiecutter.package_name }}"]
+known-first-party = []
 force-single-line = false
 
 # Formatting (alternative to black)
