@@ -1,0 +1,13 @@
+[project]
+name = "template"
+type = "library"
+ci = "github"
+language = "python"
+
+[source_host]
+kind = "github"
+repo = "dotflow-io/template"
+
+[release]
+strategy = "semver"
+changelog = "conventional"
